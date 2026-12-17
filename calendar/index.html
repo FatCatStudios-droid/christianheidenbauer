@@ -208,7 +208,7 @@ body:has(#chj) #footer-sections { display: none !important; }
   function when(t) {
     var multi = t.b > t.a, day = pad(t.a.getDate()) + (multi ? "\u2013" + pad(t.b.getDate()) : "");
     var mon = MON[t.a.getMonth()] + (multi && t.b.getMonth() !== t.a.getMonth() ? "\u2013" + MON[t.b.getMonth()] : "");
-    return '<span class="when' + (multi ? " range" : "") + '"><b>' + day + "</b>" + mon + " " + t.a.getFullYear() + "</span>";
+    return '<span class="when' + (multi ? " range" : "") + '"><b>' + day + "</b>" + mon + " " + t.a.getFullYear() + (multi && t.b.getFullYear() !== t.a.getFullYear() ? "\u2013" + String(t.b.getFullYear()).slice(2) : "") + "</span>";
   }
   function row(t, isNext) {
     var tag = t.link ? "a" : "div", attr = t.link ? ' href="' + esc(t.link) + '" target="_blank" rel="noopener"' : "";

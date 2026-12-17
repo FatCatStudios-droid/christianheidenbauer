@@ -312,14 +312,14 @@ section:has(#chh),.page-section:has(#chh){padding-top: 0 !important; padding-bot
   var next = document.getElementById("next");
   if (up.length) {
     var n = up[0];
-    next.innerHTML = '<span class="label">Next show</span><span>' + pad(n.d.getDate()) + " " + MON[n.d.getMonth()] + " " + n.d.getFullYear() + " \u00b7 " + esc(n.ort) + '</span><span class="arr">\u2192</span>';
+    next.innerHTML = '<span class="label">Next show</span><span>' + pad(n.d.getDate()) + " " + MON[n.d.getMonth()] + " " + n.d.getFullYear() + (n.ort ? " \u00b7 " + esc(n.ort) : " \u00b7 " + esc(n.titel)) + '</span><span class="arr">\u2192</span>';
   } else next.hidden = true;
 
   var ul = document.getElementById("dates"), html = "";
   up.slice(0, 5).forEach(function (s) {
     var tag = s.link ? "a" : "div", attr = s.link ? ' href="' + esc(s.link) + '" target="_blank" rel="noopener"' : "";
     html += "<li><" + tag + ' class="date"' + attr + '><span class="d-when"><b>' + pad(s.d.getDate()) + "</b>" + MON[s.d.getMonth()] + " " + s.d.getFullYear() +
-      '</span><span class="d-what"><b>' + esc(s.titel) + "</b><span>" + esc(s.ort) + "</span></span>" +
+      '</span><span class="d-what"><b>' + esc(s.titel) + "</b><span>" + esc(s.ort || "") + "</span></span>" +
       (s.link ? '<span class="tix">Tickets \u2197</span>' : '<span class="soon">Info soon</span>') + "</" + tag + "></li>";
   });
   ul.innerHTML = html;
