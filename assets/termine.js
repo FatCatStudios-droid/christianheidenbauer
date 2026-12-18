@@ -2,7 +2,7 @@
    JOURNAL ENTRIES - add new lines here
    datum : "DD.MM.YYYY"               (required)
    bis   : "DD.MM.YYYY"               (optional, multi-day)
-   typ   : "live" or "studio"         (optional, only used to label studio sessions)
+   typ   : "live" or "studio"         (live = Live rubric + home page; anything else = Studio rubric)
    titel : "What"                     (required)
    ort   : "Place"                    (optional)
    link  : "https://..."              (optional, e.g. tickets)
@@ -10,6 +10,7 @@
    Order does not matter - everything is sorted automatically.
    ========================================================= */
 window.JOURNAL = [
+  { datum: "15.02.2027", bis: "31.05.2027", typ: "studio", titel: "RAKE Project", ort: "Weekdays" },
   { datum: "17.06.2028", typ: "live", titel: "Michael Patrick Kelly \u00b7 Anniversary Show", ort: "Waldb\u00fchne, Berlin (DE)", link: "https://www.michael-patrick-kelly.com/#s-tour" },
   { datum: "03.04.2027", typ: "live", titel: "Andr\u00e9 Heller", ort: "Wiener Konzerthaus, Vienna (AT)", link: "https://konzerthaus.at/en/program-and-tickets/andre-heller-live/64518" },
   { datum: "01.02.2027", bis: "04.02.2027", typ: "studio", titel: "Production, Johannes Hartl" },
