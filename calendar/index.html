@@ -38,7 +38,7 @@
   --sans: "Poppins", "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --gut: clamp(16px, 4.5vw, 64px); --max: 1320px; --frame: 640px;
-  width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden;
+  width: 100vw; margin-left: calc(50% - 50vw); overflow: clip;
   background: var(--paper); color: var(--on-paper); font-family: var(--sans); font-weight: 300; -webkit-font-smoothing: antialiased;
 }
 #chj * { box-sizing: border-box; }
@@ -121,9 +121,16 @@
 #chj .foot a { text-decoration: none; }
 #chj .foot a:hover { color: var(--on-ink); }
 
+/* no inner scrolling: the list runs with the page, the photo stays beside it */
+#chj .block, #chj .archive .block { height: auto; align-items: start; }
+#chj .photo { position: sticky; top: 24px; height: min(var(--frame), calc(100vh - 48px)); }
+#chj .scroll { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+#chj .hint { display: none; }
+
 @media (max-width: 900px) {
   #chj .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  #chj .block, #chj .archive .block { grid-template-columns: minmax(0, 1fr); grid-template-rows: 340px minmax(0, 1fr); height: 840px; }
+  #chj .block, #chj .archive .block { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; height: auto; }
+  #chj .photo { position: relative; top: auto; height: 340px; }
   #chj .archive .photo { order: 0; }
   #chj .upcoming .photo img { object-position: 38% 30% !important; }
   #chj .archive .photo img { object-position: 50% 8% !important; }
@@ -223,19 +230,26 @@ body:has(#chj) #footer-sections { display: none !important; }
   var upEl = document.getElementById("chj-up"), pastEl = document.getElementById("chj-past");
   var cat = /studio/i.test(location.hash) ? "studio" : "live";
   function inCat(t) { return (t.typ === "live" ? "live" : "studio") === cat; }
+  function days(t) {
+    var n = 0, d = new Date(t.a), wk = /weekdays/i.test(t.ort || "");
+    for (; d <= t.b; d.setDate(d.getDate() + 1)) if (!wk || (d.getDay() % 6)) n++;
+    return n;
+  }
+  function sum(list) { return list.reduce(function (n, t) { return n + days(t); }, 0); }
+  function dl(n) { return n + (n === 1 ? " day" : " days"); }
   function render() {
     var u = up.filter(inCat), p = past.filter(inCat);
     upEl.innerHTML = u.length ? u.map(function (t, i) { return row(t, i === 0); }).join("") : '<p class="empty">Nothing planned here yet.</p>';
     var html = "", year = null, per = {};
-    p.forEach(function (t) { var y = t.a.getFullYear(); per[y] = (per[y] || 0) + 1; });
+    p.forEach(function (t) { var y = t.a.getFullYear(); per[y] = (per[y] || 0) + days(t); });
     p.forEach(function (t) {
       var y = t.a.getFullYear();
-      if (y !== year) { year = y; html += '<div class="year"><b>' + y + "</b><span>" + per[y] + (per[y] === 1 ? " entry" : " entries") + "</span></div>"; }
+      if (y !== year) { year = y; html += '<div class="year"><b>' + y + "</b><span>" + dl(per[y]) + "</span></div>"; }
       html += row(t, false);
     });
     pastEl.innerHTML = html || '<p class="empty">No entries yet.</p>';
-    document.getElementById("chj-up-count").textContent = u.length + (u.length === 1 ? " entry" : " entries");
-    document.getElementById("chj-past-count").textContent = p.length + (p.length === 1 ? " entry" : " entries");
+    document.getElementById("chj-up-count").textContent = dl(sum(u));
+    document.getElementById("chj-past-count").textContent = dl(sum(p));
     upEl.scrollTop = 0; pastEl.scrollTop = 0;
     [upEl, pastEl].forEach(fade);
   }
