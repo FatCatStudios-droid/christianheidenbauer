@@ -92,8 +92,7 @@
 #chj .paper a.row:hover { background: var(--paper-2); }
 #chj .ink a.row:hover { background: var(--ink-2); }
 #chj .when { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
-#chj .when b { display: block; font-family: var(--sans); font-size: 30px; font-weight: 200; letter-spacing: 0; line-height: 1; margin-bottom: 5px; }
-#chj .when.range b { font-size: 22px; line-height: 1.15; }
+#chj .when b { display: block; font-family: var(--sans); font-size: 24px; font-weight: 200; letter-spacing: 0; line-height: 1; margin-bottom: 5px; }
 #chj .what { display: grid; gap: 4px; min-width: 0; }
 #chj .what b { font-weight: 400; font-size: 16px; line-height: 1.35; }
 #chj .what span { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
@@ -110,8 +109,7 @@
 @keyframes chj-pulse { 50% { opacity: .25; } }
 #chj .empty { padding: 36px 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
 #chj .row[hidden], #chj .year[hidden] { display: none; }
-#chj .sec-head .head-side { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-#chj .tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--on-paper); border-radius: 999px; }
+#chj .tabs { display: flex; align-self: flex-start; gap: 4px; padding: 4px; margin: 18px 0 8px; border: 1px solid var(--on-paper); border-radius: 999px; }
 #chj .tabs button { font: 400 12px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--on-paper); background: none; border: 0; border-radius: 999px; padding: 13px 26px; cursor: pointer; transition: background .25s, color .25s; }
 @media (hover: hover) { #chj .tabs button:not([aria-pressed="true"]):hover { background: var(--paper-2); } }
 #chj .tabs button[aria-pressed="true"] { background: var(--on-paper); color: var(--paper); }
@@ -131,8 +129,7 @@
   #chj .archive .photo img { object-position: 50% 8% !important; }
   #chj .row { grid-template-columns: 78px minmax(0, 1fr); gap: 14px; }
   #chj .side { grid-column: 2; justify-content: flex-start; }
-  #chj .when b { font-size: 24px; }
-  #chj .when.range b { font-size: 17px; }
+  #chj .when b { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { #chj *, #chj *::before, #chj *::after { animation: none !important; transition: none !important; } }
 
@@ -163,11 +160,11 @@ body:has(#chj) #footer-sections { display: none !important; }
   <div class="wrap">
     <div class="sec-head">
       <div><span class="label">Upcoming</span><h2 class="h2">Next</h2></div>
-      <div class="head-side"><div class="tabs" role="group" aria-label="Category"><button type="button" data-cat="live" aria-pressed="true">Live</button><button type="button" data-cat="studio" aria-pressed="false">Studio</button></div><span class="count" id="chj-up-count"></span></div>
+      <span class="count" id="chj-up-count"></span>
     </div>
     <div class="block">
       <figure class="photo"><img src="/assets/img/shotbyshanti-280.webp" alt="Christian Heidenbauer on stage with electric guitar in front of a lit set" loading="lazy" style="object-position:36% 50%"><span class="credit">Photo: @shotbyshanti</span></figure>
-      <div class="frame"><div class="scroll" id="chj-up" tabindex="0" aria-label="Upcoming entries"></div><span class="hint">scroll &#8595;</span></div>
+      <div class="frame"><div class="tabs" role="group" aria-label="Category"><button type="button" data-cat="live" aria-pressed="true">Live</button><button type="button" data-cat="studio" aria-pressed="false">Studio</button></div><div class="scroll" id="chj-up" tabindex="0" aria-label="Upcoming entries"></div><span class="hint">scroll &#8595;</span></div>
     </div>
   </div>
 </section>
