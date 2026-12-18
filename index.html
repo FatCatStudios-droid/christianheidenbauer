@@ -301,7 +301,7 @@ section:has(#chh),.page-section:has(#chh){padding-top: 0 !important; padding-bot
 
 <script>
 (function () {
-  var SHOWS = (window.JOURNAL || []).filter(function (s) { return s.typ !== "studio"; }).map(function (s) { return Object.assign({}, s); });
+  var SHOWS = (window.JOURNAL || []).filter(function (s) { return s.typ === "live"; }).map(function (s) { return Object.assign({}, s); });
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function parse(d) { var p = d.split("."); return new Date(+p[2], +p[1] - 1, +p[0]); }

@@ -15,7 +15,7 @@ window.JOURNAL = [
   { datum: "01.02.2027", bis: "04.02.2027", typ: "studio", titel: "Production, Johannes Hartl" },
   { datum: "29.01.2027", bis: "31.01.2027", typ: "studio", titel: "Studio recording, Johannes Hartl" },
   { datum: "11.01.2027", typ: "studio", titel: "Studiosession" },
-  { datum: "07.01.2027", typ: "live", titel: "LETTERS" },
+  { datum: "07.01.2027", typ: "projekt", titel: "LETTERS" },
   { datum: "17.12.2026", bis: "15.02.2027", typ: "studio", titel: "Album production, Timo Langner" },
   { datum: "24.06.2027", typ: "live", titel: "Michael Patrick Kelly", ort: "Domplatz, Fulda (DE)", link: "https://www.michael-patrick-kelly.com/#s-tour" },
   { datum: "25.06.2027", typ: "live", titel: "Michael Patrick Kelly", ort: "W\u00fcrth Open Air, K\u00fcnzelsau (DE)", link: "https://www.michael-patrick-kelly.com/#s-tour" },
