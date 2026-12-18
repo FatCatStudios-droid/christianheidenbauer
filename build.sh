@@ -8,6 +8,9 @@ mkdir -p dist/assets/img && cp assets/img/favicon.png assets/img/og.jpg dist/ass
 for f in $(cat index.html 404.html */index.html assets/termine.js | grep -ohE '/assets/img/[A-Za-z0-9_./-]+\.(webp|jpg|png|ico)' | sort -u); do mkdir -p "dist$(dirname $f)"; cp ".$f" "dist$f"; done
 # Cover- und Video-Bilder werden im Script zusammengesetzt
 cp -R assets/img/covers assets/img/yt dist/assets/img/
+# Versionsnummer an Script/CSS, damit Browser nach jedem Hochladen die neue Fassung laden
+V=$(date +%Y%m%d%H%M%S)
+find dist -name '*.html' -exec sed -i '' -E "s#(/assets/(termine\.js|site\.css|plain\.css|fonts\.css))\"#\1?v=$V\"#g" {} +
 # GitHub Pages: eigene Domain, kein Jekyll
 echo "christianheidenbauer.com" > dist/CNAME
 touch dist/.nojekyll
