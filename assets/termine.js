@@ -15,7 +15,7 @@ window.JOURNAL = [
   { datum: "03.04.2027", typ: "live", titel: "Andr\u00e9 Heller", ort: "Wiener Konzerthaus, Vienna (AT)", link: "https://konzerthaus.at/en/program-and-tickets/andre-heller-live/64518" },
   { datum: "01.02.2027", bis: "04.02.2027", typ: "studio", titel: "Production, Johannes Hartl" },
   { datum: "29.01.2027", bis: "31.01.2027", typ: "studio", titel: "Studio recording, Johannes Hartl" },
-  { datum: "11.01.2027", typ: "studio", titel: "Studiosession" },
+  { datum: "11.01.2027", typ: "studio", titel: "Studio session, J. Rodrigues" },
   { datum: "07.01.2027", typ: "projekt", titel: "LETTERS" },
   { datum: "17.12.2026", bis: "15.02.2027", typ: "studio", titel: "Album production, Timo Langner" },
   { datum: "24.06.2027", typ: "live", titel: "Michael Patrick Kelly", ort: "Domplatz, Fulda (DE)", link: "https://www.michael-patrick-kelly.com/#s-tour" },
