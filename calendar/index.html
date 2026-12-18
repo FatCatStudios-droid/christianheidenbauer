@@ -110,6 +110,10 @@
 @keyframes chj-pulse { 50% { opacity: .25; } }
 #chj .empty { padding: 36px 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
 #chj .row[hidden], #chj .year[hidden] { display: none; }
+#chj .tabs { display: inline-flex; gap: 6px; margin-top: 34px; padding: 5px; border: 1px solid var(--on-ink-line); border-radius: 999px; }
+#chj .tabs button { font: 400 11px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--on-ink-mute); background: none; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; transition: background .25s, color .25s; }
+#chj .tabs button:hover { color: var(--on-ink); }
+#chj .tabs button[aria-pressed="true"] { background: var(--on-ink); color: var(--ink); }
 
 /* footer */
 #chj .foot { padding-block: 40px; }
@@ -150,6 +154,7 @@ body:has(#chj) #footer-sections { display: none !important; }
       <span class="label">Journal</span>
       <h1>On the road &amp; in the studio</h1>
       <p>Concerts, tours and studio sessions &#8212; what's coming up and what has been.</p>
+      <div class="tabs" role="group" aria-label="Category"><button type="button" data-cat="live" aria-pressed="true">Live</button><button type="button" data-cat="studio" aria-pressed="false">Studio</button></div>
     </div>
   </div>
 </section>
@@ -219,8 +224,10 @@ body:has(#chj) #footer-sections { display: none !important; }
   }
 
   var upEl = document.getElementById("chj-up"), pastEl = document.getElementById("chj-past");
+  var cat = /studio/i.test(location.hash) ? "studio" : "live";
+  function inCat(t) { return (t.typ === "live" ? "live" : "studio") === cat; }
   function render() {
-    var u = up, p = past;
+    var u = up.filter(inCat), p = past.filter(inCat);
     upEl.innerHTML = u.length ? u.map(function (t, i) { return row(t, i === 0); }).join("") : '<p class="empty">Nothing planned here yet.</p>';
     var html = "", year = null, per = {};
     p.forEach(function (t) { var y = t.a.getFullYear(); per[y] = (per[y] || 0) + 1; });
@@ -244,7 +251,16 @@ body:has(#chj) #footer-sections { display: none !important; }
   [upEl, pastEl].forEach(function (el) { el.addEventListener("scroll", function () { fade(el); }, { passive: true }); });
   window.addEventListener("resize", function () { fade(upEl); fade(pastEl); });
 
-  render();
+  var btns = root.querySelectorAll(".tabs button");
+  function setCat(c) {
+    cat = c;
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-cat") === c); });
+    history.replaceState(null, "", c === "studio" ? "#studio" : location.pathname);
+    render();
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { setCat(b.getAttribute("data-cat")); }); });
+  window.addEventListener("hashchange", function () { setCat(/studio/i.test(location.hash) ? "studio" : "live"); });
+  setCat(cat);
 })();
 </script>
 </div>
