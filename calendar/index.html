@@ -110,10 +110,11 @@
 @keyframes chj-pulse { 50% { opacity: .25; } }
 #chj .empty { padding: 36px 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
 #chj .row[hidden], #chj .year[hidden] { display: none; }
-#chj .tabs { display: inline-flex; gap: 6px; margin-top: 34px; padding: 5px; border: 1px solid var(--on-ink-line); border-radius: 999px; }
-#chj .tabs button { font: 400 11px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--on-ink-mute); background: none; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; transition: background .25s, color .25s; }
-#chj .tabs button:hover { color: var(--on-ink); }
-#chj .tabs button[aria-pressed="true"] { background: var(--on-ink); color: var(--ink); }
+#chj .sec-head .head-side { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+#chj .tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--on-paper); border-radius: 999px; }
+#chj .tabs button { font: 400 12px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--on-paper); background: none; border: 0; border-radius: 999px; padding: 13px 26px; cursor: pointer; transition: background .25s, color .25s; }
+@media (hover: hover) { #chj .tabs button:not([aria-pressed="true"]):hover { background: var(--paper-2); } }
+#chj .tabs button[aria-pressed="true"] { background: var(--on-paper); color: var(--paper); }
 
 /* footer */
 #chj .foot { padding-block: 40px; }
@@ -154,7 +155,6 @@ body:has(#chj) #footer-sections { display: none !important; }
       <span class="label">Journal</span>
       <h1>On the road &amp; in the studio</h1>
       <p>Concerts, tours and studio sessions &#8212; what's coming up and what has been.</p>
-      <div class="tabs" role="group" aria-label="Category"><button type="button" data-cat="live" aria-pressed="true">Live</button><button type="button" data-cat="studio" aria-pressed="false">Studio</button></div>
     </div>
   </div>
 </section>
@@ -163,7 +163,7 @@ body:has(#chj) #footer-sections { display: none !important; }
   <div class="wrap">
     <div class="sec-head">
       <div><span class="label">Upcoming</span><h2 class="h2">Next</h2></div>
-      <span class="count" id="chj-up-count"></span>
+      <div class="head-side"><div class="tabs" role="group" aria-label="Category"><button type="button" data-cat="live" aria-pressed="true">Live</button><button type="button" data-cat="studio" aria-pressed="false">Studio</button></div><span class="count" id="chj-up-count"></span></div>
     </div>
     <div class="block">
       <figure class="photo"><img src="/assets/img/shotbyshanti-280.webp" alt="Christian Heidenbauer on stage with electric guitar in front of a lit set" loading="lazy" style="object-position:36% 50%"><span class="credit">Photo: @shotbyshanti</span></figure>
