@@ -368,36 +368,25 @@ section:has(#chh),.page-section:has(#chh){padding-top: 0 !important; padding-bot
 </script>
 </div>
 </main>
-<div class="yt-box" id="yt-box" hidden role="dialog" aria-modal="true" aria-label="Video">
-  <div class="yt-in"><button class="yt-x" type="button" aria-label="Close video">&#215;</button><div class="yt-frame" id="yt-frame"></div><p class="yt-note">Played via YouTube (privacy-enhanced mode) &#183; <a id="yt-ext" href="#" target="_blank" rel="noopener">open on YouTube &#8599;</a></p></div>
-</div>
 <style>
-.yt-box{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:clamp(12px,4vw,48px);background:rgba(11,11,12,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.yt-box[hidden]{display:none}
-.yt-in{position:relative;width:min(1200px,100%,calc((100vh - 140px) * 16 / 9))}
-.yt-frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
-.yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.yt-x{position:absolute;right:0;top:-52px;width:44px;height:44px;border:1px solid rgba(244,244,242,.4);border-radius:50%;background:none;color:#f4f4f2;font:200 26px/1 "Poppins",sans-serif;cursor:pointer}
-.yt-x:hover{background:rgba(244,244,242,.12)}
-.yt-note{margin:12px 0 0;font:400 10px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,244,242,.5)}
-.yt-note a{color:inherit}
-body.yt-open{overflow:hidden}
+.yt-inline{position:absolute;inset:0;z-index:3;background:#000}
+.yt-inline iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 <script>
 (function () {
-  var box = document.getElementById("yt-box"), fr = document.getElementById("yt-frame"), ext = document.getElementById("yt-ext"), last = null;
   function id(href) { var m = /youtube\.com\/watch\?v=([\w-]{11})|youtu\.be\/([\w-]{11})/.exec(href || ""); return m && (m[1] || m[2]); }
-  function close() { box.hidden = true; fr.innerHTML = ""; document.body.classList.remove("yt-open"); if (last) last.focus(); }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
     var v = id(a.getAttribute("href")); if (!v || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault(); last = a;
-    fr.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v + '?autoplay=1&rel=0&playsinline=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-    ext.href = "https://www.youtube.com/watch?v=" + v;
-    box.hidden = false; document.body.classList.add("yt-open"); box.querySelector(".yt-x").focus();
+    e.preventDefault();
+    var box = a.querySelector(".vthumb") || a;
+    if (box.querySelector(".yt-inline")) return;
+    document.querySelectorAll(".yt-inline").forEach(function (n) { n.remove(); });
+    var d = document.createElement("div"); d.className = "yt-inline";
+    d.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v + '?autoplay=1&rel=0&playsinline=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    if (getComputedStyle(box).position === "static") box.style.position = "relative";
+    box.appendChild(d);
   });
-  box.addEventListener("click", function (e) { if (e.target === box || e.target.closest(".yt-x")) close(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
 })();
 </script>
 <script>
