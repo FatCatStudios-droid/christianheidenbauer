@@ -4,7 +4,15 @@
   var top = document.createElement("button");
   top.className = "to-top"; top.type = "button"; top.setAttribute("aria-label", "Back to top");
   top.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v15"/></svg>';
-  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  var veil = document.createElement("div"); veil.className = "veil"; document.body.appendChild(veil);
+  top.addEventListener("click", function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.scrollY < window.innerHeight * 1.5) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    veil.classList.add("on");
+    setTimeout(function () {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      requestAnimationFrame(function () { veil.classList.remove("on"); });
+    }, 260);
+  });
   document.body.appendChild(top);
   var lastY = window.scrollY, ticking = false;
   function update() {
