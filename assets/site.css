@@ -29,3 +29,16 @@ main{display:block}
   .site-nav .links a{font-size:32px}
   .site-title{position:relative;z-index:60}
 }
+
+/* header follows when scrolling up (set by site.js) */
+.site-head.stuck{position:fixed;padding-block:12px;background:rgba(11,11,12,.94);box-shadow:0 1px 0 rgba(244,244,242,.08);transition:top .3s ease}
+.site-head.stuck .site-title{font-size:clamp(15px,2.2vw,20px)}
+.site-head.stuck.hide{top:-90px}
+@media (max-width:820px){.menu-open .site-head.stuck{background:none;box-shadow:none}}
+/* back to top */
+.to-top{position:fixed;right:clamp(14px,3vw,32px);bottom:clamp(14px,3vw,32px);z-index:45;width:48px;height:48px;border-radius:50%;border:1px solid rgba(244,244,242,.35);background:rgba(11,11,12,.88);color:#f4f4f2;cursor:pointer;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,visibility .3s,transform .3s,background .2s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:#2a2a2c}
+.to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.menu-open .to-top{opacity:0;visibility:hidden}
+@media (prefers-reduced-motion:reduce){.site-head.stuck,.to-top{transition:none}}
