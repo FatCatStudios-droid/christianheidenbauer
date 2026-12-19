@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal — Christian Heidenbauer</title>
+<meta name="description" content="Concerts, tours and studio sessions of guitarist Christian Heidenbauer: upcoming dates and past shows.">
+<link rel="canonical" href="https://christianheidenbauer.com/calendar/">
+<meta property="og:site_name" content="Christian Heidenbauer">
+<meta property="og:title" content="Journal — Christian Heidenbauer">
+<meta property="og:description" content="Concerts, tours and studio sessions of guitarist Christian Heidenbauer: upcoming dates and past shows.">
+<meta property="og:url" content="https://christianheidenbauer.com/calendar/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://christianheidenbauer.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="preload" href="/assets/fonts/poppins-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=20261219030151">
+<link rel="stylesheet" href="/assets/site.css?v=20261219030151">
+<script src="/assets/termine.js?v=20261219030151"></script>
+</head>
+<body>
+<header class="site-head">
+  <a class="site-title" href="/">CHRISTIAN HEIDENBAUER</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <nav class="site-nav" aria-label="Main">
+    <div class="links"><a href="/">home</a><a href="/calendar" aria-current="page">journal</a><a href="/contact">contact</a></div>
+    <div class="social"><a href="https://www.instagram.com/christian.heidenbauer/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a><a href="https://www.youtube.com/@christian.heidenbauer" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a></div>
+  </nav>
+</header>
+<main>
+<style>
+/* Journal page: black hero with filter, then "upcoming" (photo + scrolling list) and "archive" (scrolling list + photo) */
+#chj {
+  --ink: #0b0b0c; --ink-2: #161618; --paper: #f4f4f2; --paper-2: #e9e9e6;
+  --on-ink: #f4f4f2; --on-ink-mute: rgba(244,244,242,.56); --on-ink-line: rgba(244,244,242,.14);
+  --on-paper: #0b0b0c; --on-paper-mute: #6a6a68; --on-paper-line: rgba(11,11,12,.12);
+  --sans: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --gut: clamp(16px, 4.5vw, 64px); --max: 1320px; --frame: 640px;
+  width: 100vw; margin-left: calc(50% - 50vw); overflow: clip;
+  background: var(--paper); color: var(--on-paper); font-family: var(--sans); font-weight: 300; -webkit-font-smoothing: antialiased;
+}
+#chj * { box-sizing: border-box; }
+#chj img { max-width: 100%; display: block; }
+#chj a { color: inherit; }
+#chj h1, #chj h2, #chj h3 { color: inherit !important; text-transform: none; }
+#chj .wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--gut); }
+#chj .ink { background: var(--ink); color: var(--on-ink); }
+#chj .paper { background: var(--paper); color: var(--on-paper); }
+#chj .label { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; }
+#chj .ink .label { color: var(--on-ink-mute); }
+#chj .paper .label { color: var(--on-paper-mute); }
+#chj .h2 { font-size: clamp(34px, 5.4vw, 72px); font-weight: 200; letter-spacing: -.01em; line-height: 1.02; margin: 0; }
+#chj :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* hero */
+#chj .hero { padding-block: clamp(130px, 14vw, 170px) clamp(48px, 6vw, 80px); }
+#chj .hero-grid { display: block; }
+#chj .hero h1 { margin: 18px 0 0; font-size: clamp(40px, 6.2vw, 92px); font-weight: 200; line-height: 1.02; letter-spacing: -.02em; }
+#chj .hero p { margin: 22px 0 0; max-width: 42ch; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; color: var(--on-ink-mute); }
+
+/* blocks */
+#chj .sec { padding-block: clamp(64px, 8vw, 112px); }
+#chj .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(24px, 3vw, 40px); }
+#chj .sec-head > div { display: grid; gap: 14px; }
+#chj .count { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+#chj .paper .count { color: var(--on-paper-mute); }
+#chj .ink .count { color: var(--on-ink-mute); }
+#chj .block { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(16px, 2vw, 28px); height: var(--frame); }
+#chj .archive .block { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+#chj .archive .photo { order: 2; }
+#chj .photo { position: relative; margin: 0; overflow: hidden; border-radius: 4px; min-height: 0; }
+#chj .photo img { width: 100%; height: 100%; object-fit: cover; }
+#chj .photo .credit { position: absolute; right: 12px; bottom: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: rgba(244,244,242,.8); text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+#chj .frame { position: relative; min-height: 0; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid currentColor; }
+#chj .scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; --ft: 0px; --fb: 0px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--ft), #000 calc(100% - var(--fb)), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 var(--ft), #000 calc(100% - var(--fb)), transparent 100%); }
+#chj .frame.can-scroll:not(.at-top) .scroll { --ft: 36px; }
+#chj .frame.can-scroll:not(.at-end) .scroll { --fb: 64px; }
+#chj .paper .scroll { scrollbar-color: rgba(11,11,12,.25) transparent; }
+#chj .ink .scroll { scrollbar-color: rgba(244,244,242,.25) transparent; }
+#chj .hint { position: absolute; right: 0; bottom: -28px; font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; opacity: 0; transition: opacity .3s; }
+#chj .frame.can-scroll.at-top .hint { opacity: .55; }
+
+/* rows */
+#chj .row { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 20px 6px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background .25s, padding .25s; }
+#chj .paper .row { --line: var(--on-paper-line); }
+#chj .ink .row { --line: var(--on-ink-line); }
+#chj a.row:hover { padding-inline: 14px; }
+#chj .paper a.row:hover { background: var(--paper-2); }
+#chj .ink a.row:hover { background: var(--ink-2); }
+#chj .when { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+#chj .when b { display: block; font-family: var(--sans); font-size: 24px; font-weight: 200; letter-spacing: 0; line-height: 1; margin-bottom: 5px; }
+#chj .what { display: grid; gap: 4px; min-width: 0; }
+#chj .what b { font-weight: 400; font-size: 16px; line-height: 1.35; }
+#chj .what span { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+#chj .paper .what span { color: var(--on-paper-mute); }
+#chj .ink .what span { color: var(--on-ink-mute); }
+#chj .side { display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
+#chj .tix { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; padding: 7px 12px; border: 1px solid currentColor; border-radius: 999px; white-space: nowrap; transition: background .25s, color .25s; }
+#chj .paper a.row:hover .tix { background: var(--on-paper); color: var(--paper); }
+#chj .ink a.row:hover .tix { background: var(--on-ink); color: var(--ink); }
+#chj .year { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; padding: 16px 6px 12px; background: var(--ink); border-bottom: 1px solid var(--on-ink-line); font-family: var(--mono); font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--on-ink-mute); }
+#chj .year b { font-weight: 400; color: var(--on-ink); }
+#chj .next-badge { display: inline-flex; gap: 8px; align-items: center; font-family: var(--mono); font-size: 10px; letter-spacing: .24em; text-transform: uppercase; margin-bottom: 2px; }
+#chj .next-badge i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: chj-pulse 2s ease-in-out infinite; }
+@keyframes chj-pulse { 50% { opacity: .25; } }
+#chj .empty { padding: 36px 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+#chj .row[hidden], #chj .year[hidden] { display: none; }
+#chj .tabs { display: flex; align-self: flex-start; gap: 4px; padding: 4px; margin: 18px 0 8px; border: 1px solid var(--on-paper); border-radius: 999px; }
+#chj .tabs button { font: 400 12px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--on-paper); background: none; border: 0; border-radius: 999px; padding: 13px 26px; cursor: pointer; transition: background .25s, color .25s; }
+@media (hover: hover) { #chj .tabs button:not([aria-pressed="true"]):hover { background: var(--paper-2); } }
+#chj .tabs button[aria-pressed="true"] { background: var(--on-paper); color: var(--paper); }
+
+/* footer */
+#chj .foot { padding-block: 40px; }
+#chj .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-ink-mute); }
+#chj .foot nav { display: flex; gap: 22px; flex-wrap: wrap; }
+#chj .foot a { text-decoration: none; }
+#chj .foot a:hover { color: var(--on-ink); }
+
+/* no inner scrolling: the list runs with the page, the photo stays beside it */
+#chj .block, #chj .archive .block { height: auto; align-items: start; }
+#chj .photo { position: sticky; top: 24px; height: min(var(--frame), calc(100vh - 48px)); }
+#chj .scroll { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+#chj .hint { display: none; }
+
+@media (max-width: 900px) {
+  #chj .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  #chj .block, #chj .archive .block { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; height: auto; }
+  #chj .photo { position: relative; top: auto; height: 340px; }
+  #chj .archive .photo { order: 0; }
+  #chj .upcoming .photo img { object-position: 38% 30% !important; }
+  #chj .archive .photo img { object-position: 50% 8% !important; }
+  #chj .row { grid-template-columns: 78px minmax(0, 1fr); gap: 14px; }
+  #chj .side { grid-column: 2; justify-content: flex-start; }
+  #chj .when b { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { #chj *, #chj *::before, #chj *::after { animation: none !important; transition: none !important; } }
+
+/* Squarespace layout fixes for this page */
+section:has(#chj), .page-section:has(#chj) { padding-top: 0 !important; padding-bottom: 0 !important; min-height: 0 !important; }
+.page-section:has(#chj) .content-wrapper { padding: 0 !important; max-width: none !important; }
+.sqs-block:has(#chj) { padding: 0 !important; }
+.fluid-engine:has(#chj) { grid-template-rows: auto !important; }
+.fe-block:has(#chj) { grid-row-start: 1 !important; grid-row-end: 2 !important; grid-column-start: 1 !important; grid-column-end: -1 !important; height: auto !important; }
+body:has(#chj):not(.header--menu-open) #header .header-announcement-bar-wrapper a { color: #f4f4f2 !important; }
+body:has(#chj):not(.header--menu-open) #header .header-announcement-bar-wrapper svg { fill: #f4f4f2 !important; }
+body:has(#chj):not(.header--menu-open) #header .burger-inner > div { background-color: #f4f4f2 !important; }
+body:has(#chj) #footer-sections { display: none !important; }
+</style>
+
+<div id="chj">
+<section class="ink hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="label">Journal</span>
+      <h1>On the road &amp; in the studio</h1>
+      <p>Concerts, tours and studio sessions &#8212; what's coming up and what has been.</p>
+    </div>
+  </div>
+</section>
+
+<section class="paper sec upcoming">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label">Upcoming</span><h2 class="h2">Next</h2></div>
+      <span class="count" id="chj-up-count"></span>
+    </div>
+    <div class="block">
+      <figure class="photo"><img src="/assets/img/shotbyshanti-280.webp" alt="Christian Heidenbauer on stage with electric guitar in front of a lit set" loading="lazy" style="object-position:36% 50%"><span class="credit">Photo: @shotbyshanti</span></figure>
+      <div class="frame"><div class="tabs" role="group" aria-label="Category"><button type="button" data-cat="live" aria-pressed="true">Live</button><button type="button" data-cat="studio" aria-pressed="false">Studio</button></div><div class="scroll" id="chj-up" tabindex="0" aria-label="Upcoming entries"></div><span class="hint">scroll &#8595;</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ink sec archive">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label">Archive</span><h2 class="h2">Looking back</h2></div>
+      <span class="count" id="chj-past-count"></span>
+    </div>
+    <div class="block">
+      <figure class="photo"><img src="/assets/img/christian-heidenbauer-photo-by-andi-ziller.webp" alt="Christian Heidenbauer at the piano in the studio" loading="lazy" style="object-position:50% 12%"><span class="credit">Photo: Andi Ziller</span></figure>
+      <div class="frame"><div class="scroll" id="chj-past" tabindex="0" aria-label="Past entries"></div><span class="hint">scroll &#8595;</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="ink foot">
+  <div class="wrap">
+    <span>&#169; 2026 Christian Heidenbauer</span>
+    <nav aria-label="Legal"><a href="/imprint">Imprint</a><a href="/privacy-policy">Privacy Policy</a></nav>
+    <nav aria-label="Social"><a href="https://www.instagram.com/christian.heidenbauer/">Instagram</a><a href="https://www.youtube.com/@christian.heidenbauer">YouTube</a></nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var root = document.getElementById("chj");
+  function parse(d) { var p = String(d).split("."); return new Date(+p[2], +p[1] - 1, +p[0]); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var up = [], past = [];
+  JOURNAL.forEach(function (t) {
+    t.a = parse(t.datum); t.b = t.bis ? parse(t.bis) : t.a;
+    (t.b >= today ? up : past).push(t);
+  });
+  up.sort(function (x, y) { return x.a - y.a; });
+  past.sort(function (x, y) { return y.a - x.a; });
+
+  function when(t) {
+    var multi = t.b > t.a, day = pad(t.a.getDate()) + (multi ? "\u2013" + pad(t.b.getDate()) : "");
+    var mon = MON[t.a.getMonth()] + (multi && t.b.getMonth() !== t.a.getMonth() ? "\u2013" + MON[t.b.getMonth()] : "");
+    return '<span class="when' + (multi ? " range" : "") + '"><b>' + day + "</b>" + mon + " " + t.a.getFullYear() + (multi && t.b.getFullYear() !== t.a.getFullYear() ? "\u2013" + String(t.b.getFullYear()).slice(2) : "") + "</span>";
+  }
+  function row(t, isNext) {
+    var tag = t.link ? "a" : "div", attr = t.link ? ' href="' + esc(t.link) + '" target="_blank" rel="noopener"' : "";
+    var title = t.typ === "studio" && /^studiosession$/i.test(t.titel) ? "Studio session" : t.titel;
+    return "<" + tag + ' class="row" data-typ="' + esc(t.typ) + '"' + attr + ">" + when(t) +
+      '<span class="what">' + (isNext ? '<span class="next-badge"><i></i>next</span>' : "") + "<b>" + esc(title) + "</b>" + (t.ort ? "<span>" + esc(t.ort) + "</span>" : "") + "</span>" +
+      (t.link ? '<span class="side"><span class="tix">Tickets \u2197</span></span>' : "") + "</" + tag + ">";
+  }
+
+  var upEl = document.getElementById("chj-up"), pastEl = document.getElementById("chj-past");
+  var cat = /studio/i.test(location.hash) ? "studio" : "live";
+  function inCat(t) { return (t.typ === "live" ? "live" : "studio") === cat; }
+  function days(t) {
+    var n = 0, d = new Date(t.a), wk = /weekdays/i.test(t.ort || "");
+    for (; d <= t.b; d.setDate(d.getDate() + 1)) if (!wk || (d.getDay() % 6)) n++;
+    return n;
+  }
+  function sum(list) { return list.reduce(function (n, t) { return n + days(t); }, 0); }
+  function dl(n) { return n + (n === 1 ? " day" : " days"); }
+  function render() {
+    var u = up.filter(inCat), p = past.filter(inCat);
+    upEl.innerHTML = u.length ? u.map(function (t, i) { return row(t, i === 0); }).join("") : '<p class="empty">Nothing planned here yet.</p>';
+    var html = "", year = null, per = {};
+    p.forEach(function (t) { var y = t.a.getFullYear(); per[y] = (per[y] || 0) + days(t); });
+    p.forEach(function (t) {
+      var y = t.a.getFullYear();
+      if (y !== year) { year = y; html += '<div class="year"><b>' + y + "</b><span>" + dl(per[y]) + "</span></div>"; }
+      html += row(t, false);
+    });
+    pastEl.innerHTML = html || '<p class="empty">No entries yet.</p>';
+    document.getElementById("chj-up-count").textContent = dl(sum(u));
+    document.getElementById("chj-past-count").textContent = dl(sum(p));
+    upEl.scrollTop = 0; pastEl.scrollTop = 0;
+    [upEl, pastEl].forEach(fade);
+  }
+  function fade(el) {
+    var fr = el.parentNode, max = el.scrollHeight - el.clientHeight;
+    fr.classList.toggle("can-scroll", max > 4);
+    fr.classList.toggle("at-top", el.scrollTop < 4);
+    fr.classList.toggle("at-end", el.scrollTop > max - 4);
+  }
+  [upEl, pastEl].forEach(function (el) { el.addEventListener("scroll", function () { fade(el); }, { passive: true }); });
+  window.addEventListener("resize", function () { fade(upEl); fade(pastEl); });
+
+  var btns = root.querySelectorAll(".tabs button");
+  function setCat(c) {
+    cat = c;
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-cat") === c); });
+    history.replaceState(null, "", c === "studio" ? "#studio" : location.pathname);
+    render();
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { setCat(b.getAttribute("data-cat")); }); });
+  window.addEventListener("hashchange", function () { setCat(/studio/i.test(location.hash) ? "studio" : "live"); });
+  setCat(cat);
+})();
+</script>
+</div>
+</main>
+<script>
+(function(){var b=document.querySelector(".burger");b.addEventListener("click",function(){var o=document.body.classList.toggle("menu-open");b.setAttribute("aria-expanded",o)});document.querySelectorAll(".site-nav a").forEach(function(a){a.addEventListener("click",function(){document.body.classList.remove("menu-open")})})})();
+</script>
+<script src="/assets/site.js?v=20261219030151"></script>
+</body>
+</html>
